@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello !{% endblock %}
+
+{% block body %}
+{% set pi = 3.14 %}
+{% set t = "Hiii" %}
+{% set t1 = ["hello", 36, "yes"] %}
+{% set t2 = {"nom": "Ali", "age": 44} %}
+{% set t3 = ["hello", {"title": "ABC"}] %}
+<div>
+   <h1>Hello </h1>
+   <p><b>Name : </b> {{ name }} </p>
+   <p><b>Age : </b> {{ age }} </p>
+</div>
+<p><b>pi:</b> {{ pi }} </p>
+<p> {{ t }} </p>
+<p> {{ t1[1] }} </p>
+<p> {{ t2['nom'] }} </p>
+<p> {{ t3[1]['title'] }} </p>
+
+{% if products is empty %}
+<p>No products found.</p>
+{% else %}
+    <h1>Product List</h1>
+    {% for product in products %}
+        <div>
+        <p><b>Name : </b> {{ product.nom}} </p>
+        <p><b>Price : </b> {{ product.price}} </p>
+        </div><hr>
+    {% endfor %}
+{% endif %}
+{#{ dump(products) }#}
+
+{% endblock %}

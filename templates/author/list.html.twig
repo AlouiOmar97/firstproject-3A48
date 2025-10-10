@@ -10,16 +10,19 @@
 
 <div class="example-wrapper">
     <h1>Authors List</h1>
+    <a href="{{ path('app_author_create') }}">Create New Author</a><hr>
     {% set nbr_books = 0 %}
     {% for author in authors %}
     <img src="{{ author.picture }}" alt="{{ author.username }}" height="150px" width="150px" />
     <p><b>Username : </b> {{ author.username}} </p>
     <div>
     <p><b>Email : </b> {{ author.email}} </p>
-    <p><b>Number of Books : </b> {{ author.nb_books}} </p>
+    <p><b>Number of Books : </b> {{ author.nbBooks}} </p>
     <a href="{{ path('app_author_details',{ id: author.id }) }}" >View Details</a>
+    <a href="{{ path('app_author_update',{ id: author.id }) }}" >Update</a>
+    <a href="{{ path('app_author_delete',{ id: author.id }) }}" >Delete</a>
     </div><hr>
-    {% set nbr_books = nbr_books + author.nb_books %}
+    {% set nbr_books = nbr_books + author.nbBooks %}
     {% endfor %}
     <div>
     <p><b>Total Number of Authors : </b> {{ authors|length }} </p>

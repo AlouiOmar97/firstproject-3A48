@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Authors Details{% endblock %}
+{% block title %} {{ title }} {% endblock %}
 
 {% block body %}
 <style>
@@ -9,13 +9,13 @@
 </style>
 
 <div class="example-wrapper">
-    <h1>Authors Details</h1>
+    <h1>{{ title }}</h1>
     {% if author is not null %}
     <img src="{{ author.picture }}" alt="{{ author.username }}" height="150px" width="150px" />
     <p><b>Username : </b> {{ author.username}} </p>
     <div>
     <p><b>Email : </b> {{ author.email}} </p>
-    <p><b>Number of Books : </b> {{ author.nb_books}} </p>
+    <p><b>Number of Books : </b> {{ author.nbBooks}} </p>
     </div><hr>
     {% else %}
     <p>Author not found.</p>

@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ title }} {% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>{{ title }}</h1>
+    <div>
+    {{ form(form) }}
+    {#
+    {{ form_start(form) }}
+    <div style="background-color : blue">
+    {{ form_row(form.enabled) }}
+    </div>
+    <div style="background-color : white">
+    {{ form_label(form.title) }}
+    </div>
+    <div style="background-color : red">
+    {{ form_widget(form.title) }}
+    </div>
+    <div style="background-color : blue">
+    {{ form_errors(form.title) }}
+    </div>
+    {{ form_end(form)}}
+    #}
+    </div>
+</div>
+{% endblock %}

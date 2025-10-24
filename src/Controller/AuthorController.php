@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Author;
 use App\Form\AddEditAuthorType;
 use App\Repository\AuthorRepository;
+use App\Service\AuthorService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -129,5 +130,23 @@ final class AuthorController extends AbstractController
         $em->flush();
         //dd('Author Deleted');
         return $this->redirectToRoute('app_author_list');
+    }
+
+    #[Route('/author/username/{username}', name:'app_author_username')]
+    public function authorByUsername($username, AuthorRepository $authorRepository){
+        $authors = $authorRepository->findAuthorByUsername($username);
+        dd($authors);
+    }
+
+    #[Route('/author/nbbooks/{nbBooks}', name:'app_author_nbBooks')]
+    public function authorBynbBooks($nbBooks, AuthorRepository $authorRepository){
+        $authors = $authorRepository->findAuthorByNbBooks($nbBooks);
+        dd($authors);
+    }
+
+    #[Route('/author/service', name:'app_author_service')]
+    public function authorService(AuthorRepository $authorRepository, AuthorService $authorService){
+        $authors = $authorService->modifyAuthorNbBooks($authorRepository);
+        dd($authors);
     }
 }

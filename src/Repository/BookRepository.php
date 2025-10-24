@@ -19,17 +19,31 @@ class BookRepository extends ServiceEntityRepository
     //    /**
     //     * @return Book[] Returns an array of Book objects
     //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('b')
-    //            ->andWhere('b.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('b.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+        public function findBooksByAuthor($username)
+        {
+            return $this->createQueryBuilder('b')
+                 ->join('b.author', 'a')
+                 ->addSelect('a')
+                ->andWhere('a.username LIKE :username')
+                ->setParameter('username', '%'.$username.'%')
+              //  ->andWhere('b.exampleField = :val')
+              //  ->setParameter('val', $value)
+              //  ->orderBy('b.id', 'ASC')
+              //  ->setMaxResults(10)
+                ->getQuery()
+                ->getResult()
+            ;
+        }
+
+
+        public function findBooksByAuthorDQL($username)
+        {
+            return $this->getEntityManager()
+                ->createQuery("SELECT b, a FROM App\Entity\Book b JOIN b.author a WHERE a.username LIKE :username")
+                ->setParameter('username', '%'.$username.'%')
+                ->getResult()
+            ;
+        }
 
     //    public function findOneBySomeField($value): ?Book
     //    {

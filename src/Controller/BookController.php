@@ -77,4 +77,10 @@ final class BookController extends AbstractController
         $em->flush();
         return $this->redirectToRoute('app_book_list');
     }
+
+    #[Route('/book/author/{username}', name:'app_book_author_username')]
+    public function bookAuthor($username, BookRepository $bookRepository){
+        $books = $bookRepository->findBooksByAuthorDQL($username);
+        dd($books);
+    }
 }
